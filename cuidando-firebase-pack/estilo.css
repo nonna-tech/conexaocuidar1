@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+:root{--bg:#0b0f19;--card:#111827;--text:#f9fafb;--muted:#9ca3af;--brand:#22c55e;--brand-strong:#16a34a;--accent:#f59e0b;--danger:#ef4444;--ok:#22c55e}
+@media (prefers-color-scheme: light){:root{--bg:#f5f6fb;--card:#ffffff;--text:#111827;--muted:#6b7280;--brand:#2563eb;--brand-strong:#1d4ed8;--accent:#b45309}}
+html{font-size:18px}
+body{margin:0;font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.hidden{display:none !important;}
+.card{width:100%;max-width:720px;background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:28px}
+.logo{width:64px;height:64px;display:block;margin:0 auto 12px}
+.brand{color:var(--brand);font-weight:800}
+h1,h2,h3{margin:8px 0 12px}
+.label{display:block;margin:16px 0 6px;color:var(--muted)}
+.input{width:100%;padding:12px 14px;border:1px solid #30363d;border-radius:12px;background:transparent;color:var(--text);font-size:1rem}
+.row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 14px;border-radius:12px;border:1px solid #30363d;background:transparent;color:var(--text);cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#0b0f19;font-weight:700}
+.btn.text{border:none;background:transparent;color:var(--brand)}
+ul.bullets{margin:12px 0 0 18px}
+.topbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;height:56px;padding:0 16px;background:var(--card);box-shadow:0 5px 15px rgba(0,0,0,.25)}
+.container{padding:16px;max-width:980px;margin:0 auto 60px}
+.sep{border:none;border-top:1px solid #30363d;margin:16px 0}
+.code{font-family:ui-monospace, SFMono-Regular, Menlo, monospace; padding:6px 10px; border-radius:10px; background:#1f2937; color:#fff}
+.navbar{position:fixed;left:0;right:0;bottom:0;height:60px;display:flex;justify-content:space-around;align-items:center;background:var(--card);box-shadow:0 -5px 15px rgba(0,0,0,.25)}
+.navbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:none;padding:6px 10px;border-radius:12px;color:var(--muted);font-weight:700}
+.navbtn.active{color:var(--bg);background:var(--brand)}
+.fab{position:fixed;right:20px;bottom:78px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--brand);color:#0b0f19;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:36px;line-height:0;font-weight:800}
+.fab:hover{background:var(--brand-strong)}
+.modal{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.5);display:flex;justify-content:center;align-items:center;padding:16px}
+.modal-card{background:var(--card);border-radius:18px;padding:20px;width:min(720px,95vw);max-height:90vh;overflow-y:auto;border:1px solid #30363d}
+.modal-card h3{margin-top:0}
+.modal-card .label{margin:12px 0 6px}
+.modal-card .row{margin-top:12px}
+.list>.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #30363d}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#1f2937;color:#fff;font-weight:700}
+.badge.ok{background:var(--ok);color:#0b0f19}
+.badge.warn{background:#fbbf24;color:#0b0f19}
+.badge.danger{background:#ef4444;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.grid .tile{background:#1f2937;border:1px solid #30363d;border-radius:12px;overflow:hidden;padding:8px}
+.grid .tile img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+.view{display:none}
+.view.active{display:block}
+.toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 14px;border-radius:12px;opacity:0;transition:.3s;z-index:100}
+.toast.show{opacity:1}
+.week{display:flex;gap:8px;flex-wrap:wrap}
+.week label{background:#1f2937;padding:6px 10px;border-radius:10px;font-size:13px;color:#e5e7eb}
+.week input{margin-right:6px}
+.monitor .status{margin:8px 0 12px}
+
+
+/* ==== Compatibilidade com a estrutura atual do HTML ==== */
+/* Header */
+.header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid #30363d}
+.header-content{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.header-greeting{font-weight:700}
+.icon-btn{background:transparent;border:1px solid #30363d;color:var(--text);padding:8px;border-radius:12px;cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+.icon-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.content-container{padding:16px;max-width:980px;margin:0 auto 96px}
+
+/* Navbar atual (.nav-item) mantendo visual da sua .navbtn */
+.navbar .nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:transparent;border:none;color:var(--muted);
+  padding:8px 10px;border-radius:12px;font-weight:700;
+}
+.navbar .nav-item.active{color:var(--bg);background:var(--brand)}
+.navbar .nav-item svg{display:block}
+
+/* Estados das views quando usamos classe .hidden */
+.view.hidden{display:none !important}
+
+/* Radios e labels compatíveis */
+.radio-label{display:flex;align-items:center;gap:8px}
+
+/* Grid tiles sem imagem (ícones SVG) */
+.grid .tile{display:flex;flex-direction:column;gap:8px;align-items:flex-start;justify-content:center}
+.grid .tile svg{opacity:.95}
+
+/* Lista padrão usada na Assistência */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:#0f1626;border:1px solid #30363d;border-radius:12px;padding:12px}
+.btn.small{padding:6px 10px;border-radius:10px;font-size:.9rem}
+.btn.danger{background:var(--danger);border-color:#b91c1c;color:#fff}
